@@ -39,21 +39,26 @@ export default function App() {
     setTimeout(() => setToast(null), 3200);
   };
 
-  // Yangi buyurtmalar sonini davriy tekshirish
+  // Yangi buyurtmalar sonini davriy tekshirish.
+  // Avval har 20 soniyada BARCHA buyurtmalar to'liq yuklanardi (panel yopiq/fonda
+  // turganda ham) — buyurtma ko'paygan sari panel ham, server ham sekinlashardi.
+  // Endi faqat bitta son so'raladi va panel ko'rinib turgandagina.
   useEffect(() => {
-    if (!authed) return;
-    const check = () =>
+    if (!authed) return undefined;
+    const check = () => {
+      if (document.visibilityState === 'hidden') return;
       api
-        .orders()
-        .then((list) =>
-          setPending(
-            list.filter((o) => ['PENDING_PAYMENT', 'RECEIPT_SENT'].includes(o.status)).length
-          )
-        )
+        .pendingCount()
+        .then((r) => setPending(r.count))
         .catch(() => {});
+    };
     check();
-    const id = setInterval(check, 20000);
-    return () => clearInterval(id);
+    const id = setInterval(check, 30000);
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', check);
+    };
   }, [authed, page]);
 
   if (!authed) return <Login onDone={() => setAuthed(true)} />;

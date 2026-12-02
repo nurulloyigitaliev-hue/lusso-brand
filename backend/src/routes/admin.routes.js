@@ -33,6 +33,7 @@ router.get('/visits', admin.visits);
 
 // Buyurtmalar
 router.get('/orders', admin.listOrders);
+router.get('/orders/pending-count', admin.pendingOrders);
 router.get('/orders/:id', admin.getOrder);
 router.patch('/orders/:id', admin.updateOrder);
 router.post('/orders/:id/request-fix', admin.requestFix);
@@ -63,6 +64,7 @@ router.delete('/stories/:id', admin.deleteStory);
 
 // Mijozlar va rassilka
 router.get('/users', admin.listUsers);
+router.get('/users/count', admin.usersCount);
 router.post('/broadcast', admin.broadcast);
 router.get('/broadcast', admin.broadcastHistory);
 router.get('/broadcast/status', admin.broadcastDeleteStatus);

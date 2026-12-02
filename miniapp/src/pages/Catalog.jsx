@@ -5,6 +5,7 @@ import ImageViewer from '../components/ImageViewer';
 import { ContactCard } from '../components/ContactSheet';
 import { onImgError } from '../components/ProductCard';
 import { haptic } from '../telegram';
+import { thumb } from '../framing';
 
 // Mahsulotlar bo'lak-bo'lak chiziladi: avval 24 ta, pastga tushgan sari yana —
 // katalog qanchalik katta bo'lmasin, sahifa tez ochiladi
@@ -126,7 +127,7 @@ export default function Catalog({
                     setViewer(i);
                   }}
                 >
-                  <img src={src} alt="" loading="lazy" onError={onImgError} />
+                  <img src={thumb(src, 480)} alt="" loading="lazy" onError={onImgError} />
                 </button>
               ))}
             </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../api';
+import { thumb } from '../framing';
 import Modal from '../components/Modal';
 import ImageUploader from '../components/ImageUploader';
 import { colorOf } from '../colors';
@@ -213,7 +214,7 @@ export default function ProductsPage({ toast }) {
                   <tr key={p.id}>
                     <td className="muted">{positions[p.id]}</td>
                     <td>
-                      <img className="thumb" src={p.images[0]?.url} alt="" />
+                      <img className="thumb" src={thumb(p.images[0]?.url)} alt="" loading="lazy" />
                     </td>
                     <td>
                       <b>{p.nameUz}</b>

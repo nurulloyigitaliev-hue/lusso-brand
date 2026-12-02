@@ -123,6 +123,10 @@ export async function listOrders(req, res) {
   res.json(await OrderModel.listAll({ status: req.query.status }));
 }
 
+export async function pendingOrders(req, res) {
+  res.json({ count: await OrderModel.pendingCount() });
+}
+
 export async function getOrder(req, res) {
   const order = await OrderModel.byId(req.params.id);
   if (!order) return res.status(404).json({ error: 'Topilmadi' });
@@ -282,6 +286,11 @@ export async function deleteStory(req, res) {
 // ---------------- MIJOZLAR ----------------
 export async function listUsers(req, res) {
   res.json(await UserModel.list({ search: req.query.search || '' }));
+}
+
+// Rassilka sahifasi uchun faqat mijozlar soni (butun ro'yxatni yuklamasdan)
+export async function usersCount(req, res) {
+  res.json({ count: await UserModel.count() });
 }
 
 // ---------------- RASSILKA ----------------

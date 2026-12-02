@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import api from '../api';
 import FrameEditor from './FrameEditor';
-import { frameStyle } from '../framing';
+import { frameStyle, thumb } from '../framing';
 
 // Rasm yuklash: galereyadan tanlash, sudrab tashlash yoki havola qo'yish.
 // autoFrame — rasm qo'yilishi bilan ramka muharriri ochiladi (kattalashtirish, surish).
@@ -67,7 +67,7 @@ export default function ImageUploader({ images = [], onChange, onError, autoFram
         <div className="img-list">
           {images.map((src, i) => (
             <div className="img-item" key={src + i} title={single ? undefined : 'Asosiy qilish uchun bosing'}>
-              <img src={src} alt="" style={frameStyle(src)} onClick={() => makeMain(i)} />
+              <img src={thumb(src)} alt="" style={frameStyle(src)} onClick={() => makeMain(i)} />
               <button type="button" className="del" onClick={() => remove(i)}>
                 ✕
               </button>

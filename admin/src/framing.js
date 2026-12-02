@@ -43,3 +43,12 @@ export function buildFrame(src, { z = 1, x = 50, y = 50, fit = 'cover' } = {}) {
   if (fit === 'contain') parts.push('fit=c');
   return parts.length ? `${src}#${parts.join('&')}` : src;
 }
+
+// Kichik rasm: "/uploads/x.jpg?w=240" — server yengil WebP qilib beradi.
+// Ro'yxatlarda (buyurtmalar, mahsulotlar, ombor) asl katta rasm o'rniga shu ishlatiladi,
+// aks holda panel har ochilganda o'nlab megabayt rasm yuklab, sekinlashardi.
+export function thumb(url, w = 240) {
+  if (typeof url !== 'string' || !url.startsWith('/uploads/') || url.includes('?')) return url;
+  const i = url.indexOf('#');
+  return i < 0 ? `${url}?w=${w}` : `${url.slice(0, i)}?w=${w}${url.slice(i)}`;
+}

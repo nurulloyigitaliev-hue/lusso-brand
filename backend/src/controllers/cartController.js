@@ -6,7 +6,7 @@ import ProductModel from '../models/Product.js';
 import OrderModel, { canFixAddress, awaitsReceipt } from '../models/Order.js';
 import SettingModel from '../models/Setting.js';
 import VisitModel from '../models/Visit.js';
-import { cached, clearCache } from '../core/cache.js';
+import { cached, sendCached, clearCache } from '../core/cache.js';
 import { DECANT_SLUG, DECANT_MIN } from '../core/decants.js';
 import {
   notifyOrderCreated,
@@ -45,7 +45,8 @@ export async function getCatalog(req, res) {
     return { products, categories, brands };
   };
 
-  res.json(key ? await cached(key, load) : await load());
+  if (key) return sendCached(req, res, key, load);
+  res.json(await load());
 }
 
 export async function getProduct(req, res) {
@@ -55,15 +56,15 @@ export async function getProduct(req, res) {
 }
 
 export async function getStories(req, res) {
-  res.json(await cached('stories', () => SettingModel.stories(true)));
+  return sendCached(req, res, 'stories', () => SettingModel.stories(true));
 }
 
 export async function getBestsellers(req, res) {
-  res.json(await cached('bestsellers', () => ProductModel.bestsellers(10)));
+  return sendCached(req, res, 'bestsellers', () => ProductModel.bestsellers(10));
 }
 
 export async function getSettings(req, res) {
-  res.json(await cached('settings', () => SettingModel.publicView()));
+  return sendCached(req, res, 'settings', () => SettingModel.publicView());
 }
 
 // ---------------- BUYURTMA ----------------
@@ -93,8 +94,11 @@ export async function createOrder(req, res) {
     let subtotal = 0;
     let decants = 0; // gramli atirlar soni
 
+    // Savatdagi barcha mahsulotlar bitta so'rov bilan olinadi
+    const products = await ProductModel.byIds(items.map((i) => i.productId));
+
     for (const raw of items) {
-      const product = await ProductModel.byId(raw.productId);
+      const product = products.get(Number(raw.productId));
       if (!product || !product.isActive) continue;
 
       const variant = raw.variantId
@@ -148,8 +152,8 @@ export async function createOrder(req, res) {
       comment,
     });
 
-    // Zaxirani kamaytirish
-    for (const item of built) await ProductModel.decreaseStock(item.variantId, item.qty);
+    // Zaxirani kamaytirish (hammasi birga)
+    await Promise.all(built.map((item) => ProductModel.decreaseStock(item.variantId, item.qty)));
     clearCache(); // katalogdagi o'lchamlar soni yangilansin
 
     // Telefon saqlanmagan bo'lsa — saqlab qo'yamiz

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import api from '../api';
 import ImageUploader from '../components/ImageUploader';
-import { frameStyle } from '../framing';
+import { frameStyle, thumb } from '../framing';
 
 // Storylar va kategoriyalar shu sahifada boshqariladi
 export default function ContentPage({ toast }) {
@@ -151,7 +151,7 @@ export default function ContentPage({ toast }) {
           <div className="img-list">
             {stories.map((s) => (
               <div className="img-item" key={s.id}>
-                <img src={s.imageUrl} alt="" />
+                <img src={thumb(s.imageUrl, 480)} alt="" loading="lazy" />
                 <button className="del" onClick={() => delStory(s.id)}>
                   ✕
                 </button>
@@ -222,7 +222,7 @@ export default function ContentPage({ toast }) {
                       disabled={used}
                       onClick={() => storyFromProduct(p)}
                     >
-                      {p.images?.[0]?.url ? <img src={p.images[0].url} alt="" /> : <span>📷</span>}
+                      {p.images?.[0]?.url ? <img src={thumb(p.images[0].url)} alt="" loading="lazy" /> : <span>📷</span>}
                       <b>{p.nameUz}</b>
                       {used && <i>✓ story</i>}
                     </button>
@@ -309,7 +309,7 @@ export default function ContentPage({ toast }) {
             ) : (
               <div className="info-row cat-row" key={c.id}>
                 <span className="cat-thumb" title="Rasmni o'zgartirish" onClick={() => startEdit(c)}>
-                  {c.imageUrl ? <img src={c.imageUrl} alt="" style={frameStyle(c.imageUrl)} /> : c.emoji || '🖼'}
+                  {c.imageUrl ? <img src={thumb(c.imageUrl)} alt="" style={frameStyle(c.imageUrl)} /> : c.emoji || '🖼'}
                 </span>
                 <span className="cat-name">
                   {c.emoji} {c.nameUz}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import api from './api';
 import { dict } from './i18n';
 import { useApp, useCart, useFav, cartLink, importCartFromUrl, keyOf } from './store';
@@ -246,6 +246,11 @@ export default function App() {
     return true;
   };
 
+  // Kartalarga doim bir xil funksiya beriladi — shunda ular (memo) behuda qayta chizilmaydi
+  const quickAddRef = useRef(quickAdd);
+  quickAddRef.current = quickAdd;
+  const onQuickAdd = useCallback((product, imgEl) => quickAddRef.current(product, imgEl), []);
+
   // Qo'shimcha taklif ("... ham qo'shilsinmi?").
   // Tugma bosib qo'shilgan mahsulot savatda turgan ekan — taklif o'sha mahsulotda
   // "qotib" turadi va tugma yoqiq ko'rinadi. Aks holda yangi taklif tanlanadi:
@@ -384,7 +389,7 @@ export default function App() {
             bestsellers={bestsellers}
             loading={loading}
             onOpen={setSheet}
-            onQuickAdd={quickAdd}
+            onQuickAdd={onQuickAdd}
             goCatalog={goCatalog}
             onStoryClick={(i) => setStoryIndex(i)}
             onLang={() => changeLang(lang === 'ru' ? 'uz' : 'ru')}
@@ -408,7 +413,7 @@ export default function App() {
             sort={sort}
             setSort={setSort}
             onOpen={setSheet}
-            onQuickAdd={quickAdd}
+            onQuickAdd={onQuickAdd}
             autoFocus={searchFocus}
           />
         )}
@@ -419,7 +424,7 @@ export default function App() {
             lang={lang}
             products={catalogSource}
             onOpen={setSheet}
-            onQuickAdd={quickAdd}
+            onQuickAdd={onQuickAdd}
             goCatalog={() => goCatalog()}
           />
         )}

@@ -10,7 +10,7 @@ import clientRoutes from './routes/client.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import { serveFromDatabase } from './middlewares/upload.middleware.js';
 import { loadStoredUploads } from './core/uploads.js';
-import { serveThumb } from './core/thumbs.js';
+import { serveThumb, setImageCache } from './core/thumbs.js';
 import { ensureDecants } from './core/decants.js';
 import { renameCategories } from './core/categoryNames.js';
 
@@ -28,7 +28,7 @@ app.use(express.json({ limit: '5mb' }));
 app.use('/uploads', serveThumb);
 // Rasmlar kamdan-kam o'zgaradi — brauzer va Vercel ularni saqlab qolsin,
 // shunda ilova ikkinchi marta ochilganda rasmlar qayta yuklanmaydi
-app.use('/uploads', express.static(config.uploadsDir, { maxAge: '30d' }));
+app.use('/uploads', express.static(config.uploadsDir, { setHeaders: setImageCache }));
 // Server qayta ishga tushib diskdagi fayl o'chgan bo'lsa — bazadan olinadi
 app.get('/uploads/:name', serveFromDatabase);
 

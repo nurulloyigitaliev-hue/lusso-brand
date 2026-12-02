@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import api from '../api';
 import Modal from '../components/Modal';
 import ImageZoom from '../components/ImageZoom';
-import { frameStyle } from '../framing';
+import { frameStyle, thumb } from '../framing';
 
 const money = (n) => '₩' + Number(n || 0).toLocaleString('ko-KR');
 
@@ -147,7 +147,8 @@ export default function OrdersPage({ toast, onCountChange }) {
                   <td>
                     <img
                       className="order-thumb"
-                      src={(o.items || [])[0]?.image || PLACEHOLDER}
+                      loading="lazy"
+                      src={thumb((o.items || [])[0]?.image) || PLACEHOLDER}
                       style={frameStyle((o.items || [])[0]?.image)}
                       alt=""
                       onError={onImgError}
@@ -255,7 +256,7 @@ export default function OrdersPage({ toast, onCountChange }) {
                   <div className="order-item-row" key={idx} onClick={() => openLightbox(open, i)}>
                     <img
                       className="order-thumb sm"
-                      src={i.image || PLACEHOLDER}
+                      src={thumb(i.image) || PLACEHOLDER}
                       style={frameStyle(i.image)}
                       alt=""
                       onError={onImgError}
@@ -343,7 +344,7 @@ export default function OrdersPage({ toast, onCountChange }) {
               ✕
             </button>
             <img
-              src={lightbox.item?.image || PLACEHOLDER}
+              src={thumb(lightbox.item?.image, 720) || PLACEHOLDER}
               alt=""
               title="Butun ekranda ko'rish"
               onError={onImgError}
