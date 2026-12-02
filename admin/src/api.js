@@ -91,6 +91,8 @@ export const api = {
   visits: () => request('/visits'),
 
   orders: (status) => request('/orders' + (status && status !== 'all' ? `?status=${status}` : '')),
+  // To'lovi tekshirilishi kerak bo'lgan buyurtmalar soni (menyudagi qizil belgi uchun)
+  pendingCount: () => request('/orders/pending-count'),
   updateOrder: (id, data) => request(`/orders/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),
   requestFix: (id) => request(`/orders/${id}/request-fix`, { method: 'POST' }),
 
@@ -115,6 +117,7 @@ export const api = {
   deleteStory: (id) => request(`/stories/${id}`, { method: 'DELETE' }),
 
   users: (search) => request('/users' + (search ? `?search=${encodeURIComponent(search)}` : '')),
+  usersCount: () => request('/users/count'),
 
   broadcast: (data) => request('/broadcast', { method: 'POST', body: JSON.stringify(data) }),
   broadcastHistory: () => request('/broadcast'),

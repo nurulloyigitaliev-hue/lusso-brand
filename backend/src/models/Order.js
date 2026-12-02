@@ -69,12 +69,20 @@ export const OrderModel = {
     return null;
   },
 
-  async listAll({ status } = {}) {
+  // Admin panel ro'yxati: eng oxirgi `limit` ta buyurtma (hammasi emas — buyurtma
+  // ko'paygan sari panel sekinlashib qolmasin). Mijozdan faqat kerakli maydonlar.
+  async listAll({ status, limit = 300 } = {}) {
     return prisma.order.findMany({
       where: status && status !== 'all' ? { status } : undefined,
       orderBy: { createdAt: 'desc' },
-      include: { user: true },
+      take: limit,
+      include: { user: { select: { id: true, telegramId: true, username: true, firstName: true, language: true } } },
     });
+  },
+
+  // To'lovi tekshirilishi kerak bo'lgan buyurtmalar soni (paneldagi qizil belgi)
+  async pendingCount() {
+    return prisma.order.count({ where: { status: { in: PENDING } } });
   },
 
   async attachReceipt(id, receiptUrl) {

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 import { money } from '../i18n';
 import { haptic } from '../telegram';
 import { useApp, useFav } from '../store';
@@ -25,7 +25,11 @@ export const inStock = (p) => !p.variants?.length || p.variants.some((v) => v.st
 export const stockTotal = (p) =>
   p.variants?.length ? p.variants.reduce((s, v) => s + Math.max(0, v.stock), 0) : null;
 
-export default function ProductCard({ product, lang, t, onOpen, onQuickAdd, index = 0 }) {
+// memo: savatga qo'shish, xabar (toast) va h.k. paytida o'zgarmagan kartalar
+// qayta chizilmaydi — uzun ro'yxatda telefon qotmaydi
+export default memo(ProductCard);
+
+function ProductCard({ product, lang, t, onOpen, onQuickAdd, index = 0 }) {
   const name = lang === 'ru' ? product.nameRu : product.nameUz;
   const urls = (product.images || []).map((i) => i.url).filter(Boolean);
   // Rasm ochilmasa — mahsulotning keyingi rasmi ko'rsatiladi

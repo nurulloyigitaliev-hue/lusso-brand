@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import api from '../api';
+import { thumb } from '../framing';
 
 const LOW = 3; // shundan kam qolsa — "kam qolgan"
 
@@ -140,7 +141,7 @@ export default function StockPage({ toast }) {
       {shown.map((p) => (
         <div className="card stock-card" key={p.id}>
           <div className="stock-head">
-            {p.images?.[0]?.url ? <img src={p.images[0].url} alt="" /> : <span className="stock-noimg">📷</span>}
+            {p.images?.[0]?.url ? <img src={thumb(p.images[0].url)} alt="" loading="lazy" /> : <span className="stock-noimg">📷</span>}
             <div>
               <b>{p.nameUz}</b>
               <span className="muted">

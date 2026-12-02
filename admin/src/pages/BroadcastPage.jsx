@@ -20,7 +20,7 @@ export default function BroadcastPage({ toast }) {
 
   const load = () => {
     api.broadcastHistory().then(setHistory).catch(() => {});
-    api.users().then((list) => setUsers(list.length)).catch(() => {});
+    api.usersCount().then((r) => setUsers(r.count)).catch(() => {});
   };
 
   useEffect(() => {

@@ -37,6 +37,8 @@ model Address {
   isDefault Boolean @default(false)
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 // ---------------- KATEGORIYA ----------------
@@ -76,6 +78,10 @@ model Product {
   category Category         @relation(fields: [categoryId], references: [id])
   images   ProductImage[]
   variants ProductVariant[]
+
+  // Indekslar — baza kerakli qatorni butun jadvalni ko'rib chiqmasdan topadi
+  @@index([categoryId])
+  @@index([isActive, sortOrder])
 }
 
 model ProductImage {
@@ -85,6 +91,8 @@ model ProductImage {
   sortOrder Int    @default(0)
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
 }
 
 // Yuklangan rasmlar (mahsulot, story, chek). Render bepul tarifida disk
@@ -108,6 +116,9 @@ model ProductVariant {
   sortOrder  Int    @default(0)
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([stock])
 }
 
 // ---------------- BUYURTMA ----------------
@@ -147,6 +158,10 @@ model Order {
   updatedAt DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@index([createdAt])
 }
 
 // ---------------- STORY ----------------

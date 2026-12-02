@@ -11,6 +11,15 @@ const withRelations = {
   category: true,
 };
 
+// Mini App katalogi uchun: ilova kategoriyadan faqat slug'ni ishlatadi.
+// Har bir mahsulot ichida kategoriyaning galereyasi va yozuvlari takrorlanmaydi —
+// javob yengilroq, telefon tezroq oladi
+const catalogRelations = {
+  images: { orderBy: { sortOrder: 'asc' }, select: { id: true, url: true } },
+  variants: { orderBy: { sortOrder: 'asc' } },
+  category: { select: { id: true, slug: true, nameUz: true, nameRu: true, emoji: true } },
+};
+
 export const ProductModel = {
   // Mini App katalogi
   async catalog({ categorySlug, search, sort, brand } = {}) {
@@ -31,7 +40,7 @@ export const ProductModel = {
     if (sort === 'price_desc') orderBy = [{ price: 'desc' }];
     if (sort === 'new') orderBy = [{ createdAt: 'desc' }];
 
-    const products = (await prisma.product.findMany({ where, include: withRelations, orderBy })).map(withLiveImages);
+    const products = (await prisma.product.findMany({ where, include: catalogRelations, orderBy })).map(withLiveImages);
     if (sort) return products;
     // Standart tartib: ko'p qolganlar tepada, 1 ta qolganlar pastda
     const left = (p) => p.variants.reduce((s, v) => s + Math.max(0, v.stock), 0);
@@ -41,6 +50,14 @@ export const ProductModel = {
   async byId(id) {
     const product = await prisma.product.findUnique({ where: { id: Number(id) }, include: withRelations });
     return product && withLiveImages(product);
+  },
+
+  // Bir nechta mahsulot bitta so'rovda: Map(id -> mahsulot)
+  async byIds(ids) {
+    const clean = [...new Set(ids.map(Number).filter(Number.isInteger))];
+    if (!clean.length) return new Map();
+    const rows = await prisma.product.findMany({ where: { id: { in: clean } }, include: withRelations });
+    return new Map(rows.map((p) => [p.id, withLiveImages(p)]));
   },
 
   async brands() {
@@ -86,7 +103,7 @@ export const ProductModel = {
 
     const products = await prisma.product.findMany({
       where: { id: { in: topIds }, isActive: true },
-      include: withRelations,
+      include: catalogRelations,
     });
 
     const rank = new Map(topIds.map((id, i) => [id, i]));

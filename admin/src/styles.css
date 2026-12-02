@@ -1267,13 +1267,23 @@ tbody tr:hover {
 }
 
 body {
+  background: #f8f3e9;
+}
+
+/* Fon alohida qatlamda ekranga qotirilgan. Avval "background-attachment: fixed"
+   edi — u telefonda har skrollda butun sahifani qayta chizdirib, panelni qotirardi */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(38% 30% at 92% 4%, rgba(241, 213, 138, 0.5), transparent 70%),
     radial-gradient(42% 32% at 4% 40%, rgba(255, 224, 196, 0.55), transparent 70%),
     radial-gradient(40% 30% at 96% 70%, rgba(232, 201, 130, 0.32), transparent 70%),
     radial-gradient(46% 34% at 24% 100%, rgba(250, 230, 190, 0.55), transparent 70%),
     linear-gradient(180deg, #faf6ee 0%, #f5eedf 100%);
-  background-attachment: fixed;
 }
 
 /* --- Shisha yuzalar --- */
@@ -1285,8 +1295,7 @@ body {
 .login-card {
   border: 1px solid transparent;
   background: var(--soft) padding-box, var(--edge) border-box;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* blur yo'q: orqadagi fon silliq — farqi ko'rinmaydi, telefon esa qotmaydi */
   box-shadow: var(--shadow);
 }
 
@@ -1346,9 +1355,7 @@ textarea.input {
 
 /* --- Yon menyu --- */
 .sidebar {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(253, 244, 222, 0.72));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(253, 244, 222, 0.9));
   border-color: var(--line);
 }
 
@@ -1421,9 +1428,7 @@ textarea.input {
 }
 
 .modal-backdrop {
-  background: rgba(42, 31, 16, 0.4);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(42, 31, 16, 0.46);
 }
 
 .uploader {

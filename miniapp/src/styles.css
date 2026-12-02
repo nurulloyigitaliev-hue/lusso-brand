@@ -169,7 +169,6 @@ svg.ic {
     0 0 0 22px rgba(214, 174, 81, 0.1),
     0 0 0 50px rgba(214, 174, 81, 0.05),
     0 24px 50px rgba(168, 130, 46, 0.28);
-  animation: blob-float 9s ease-in-out infinite;
 }
 
 /* Yupqa orbita halqalari */
@@ -204,27 +203,12 @@ svg.ic {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: star-twinkle 3.2s ease-in-out infinite;
 }
 
 .arc-star.s2 {
   top: 92px;
   right: 168px;
   font-size: 12px;
-  animation-delay: 1.4s;
-}
-
-@keyframes blob-float {
-  50% {
-    transform: translate(-6px, 6px) rotate(4deg);
-  }
-}
-
-@keyframes star-twinkle {
-  50% {
-    opacity: 0.35;
-    transform: scale(0.75) rotate(20deg);
-  }
 }
 
 .hello {
@@ -754,9 +738,16 @@ svg.ic {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
-  background-size: 220% 100%;
-  animation: shimmer 1.4s linear infinite;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+  /* faqat transform harakatlanadi — har kadrda qayta chizilmaydi (telefon qotmaydi) */
+  transform: translateX(-100%);
+  animation: sweep 1.4s linear infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
 }
 
 .card-img.ready::before {
@@ -806,7 +797,6 @@ svg.ic {
   place-items: center;
   background: rgba(255, 255, 255, 0.85);
   color: var(--on-gold);
-  backdrop-filter: blur(6px);
   transition: transform 0.3s var(--spring);
 }
 
@@ -1181,19 +1171,20 @@ svg.ic {
   top: 0;
   bottom: 0;
   width: 40%;
-  left: -60%;
+  left: 0;
   background: linear-gradient(100deg, transparent, rgba(241, 213, 138, 0.18), transparent);
-  transform: skewX(-20deg);
+  /* `left` emas, transform harakatlanadi — sahifa har kadrda qayta hisoblanmaydi */
+  transform: translateX(-150%) skewX(-20deg);
   animation: sheen 3.2s ease-in-out infinite;
 }
 
 @keyframes sheen {
   0%,
   60% {
-    left: -60%;
+    transform: translateX(-150%) skewX(-20deg);
   }
   100% {
-    left: 130%;
+    transform: translateX(325%) skewX(-20deg);
   }
 }
 
@@ -1268,8 +1259,6 @@ svg.ic {
   padding: 0 6px;
   border-radius: 28px;
   background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-l);
   animation: dock-in 0.7s var(--spring) both;
@@ -1412,8 +1401,7 @@ svg.ic {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(43, 35, 22, 0.35);
-  backdrop-filter: blur(4px);
+  background: rgba(43, 35, 22, 0.42);
   animation: fade-in 0.3s ease both;
 }
 
@@ -1492,10 +1480,9 @@ svg.ic {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--text);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(8px);
 }
 
 .sheet-close svg.ic {
@@ -2222,8 +2209,7 @@ svg.ic {
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  background: rgba(250, 247, 241, 0.88);
-  backdrop-filter: blur(14px);
+  background: rgba(250, 247, 241, 0.96);
   border-bottom: 1px solid var(--line);
 }
 
@@ -2535,9 +2521,9 @@ svg.ic {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgba(241, 213, 138, 0.1) 50%, transparent 65%);
-  background-size: 250% 100%;
-  animation: shimmer 4s linear infinite;
+  background: linear-gradient(115deg, transparent 30%, rgba(241, 213, 138, 0.1) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: sweep 4s linear infinite;
   pointer-events: none;
 }
 
@@ -3350,7 +3336,6 @@ svg.ic {
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(214, 174, 81, 0.45);
-  backdrop-filter: blur(10px);
   font-size: 13.5px;
   font-weight: 700;
   box-shadow: var(--shadow-l);
@@ -3447,13 +3432,8 @@ body::before {
     radial-gradient(40% 30% at 94% 62%, rgba(232, 201, 130, 0.38), transparent 70%),
     radial-gradient(46% 34% at 18% 96%, rgba(250, 230, 190, 0.6), transparent 70%),
     linear-gradient(180deg, #faf6ee 0%, #f5eedf 100%);
-  animation: mesh-drift 24s ease-in-out infinite alternate;
-}
-
-@keyframes mesh-drift {
-  to {
-    transform: translate3d(-2%, 2%, 0) scale(1.04);
-  }
+  /* Fon qimirlamaydi: butun ekran bo'ylab doimiy animatsiya telefonda
+     har kadrda butun sahifani qayta chizdirib, ilovani qotirib qo'yardi */
 }
 
 /* --- Shisha yuzalar (oltin chegara bilan) --- */
@@ -3472,8 +3452,8 @@ body::before {
 .upsell {
   border: 1px solid transparent;
   background: var(--soft) padding-box, var(--edge) border-box;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* backdrop-filter (blur) yo'q: orqadagi fon silliq gradient, xiralashtirish
+     ko'rinmaydi, lekin har bir kartada telefonni juda sekinlashtirardi */
   box-shadow: var(--shadow);
 }
 
@@ -3487,9 +3467,7 @@ body::before {
 .section-head .pill-link,
 .slide-info .slide-go,
 .heart {
-  background: var(--glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: var(--shadow);
 }
@@ -3630,7 +3608,7 @@ body::before {
 .dock {
   border: 1px solid transparent;
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(253, 246, 228, 0.8)) padding-box,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(253, 246, 228, 0.94)) padding-box,
     var(--edge) border-box;
   box-shadow: 0 18px 40px rgba(122, 87, 25, 0.18);
 }
@@ -3669,9 +3647,7 @@ body::before {
 }
 
 .screen-head {
-  background: rgba(251, 247, 239, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(251, 247, 239, 0.96);
 }
 
 .free-meter .meter i,

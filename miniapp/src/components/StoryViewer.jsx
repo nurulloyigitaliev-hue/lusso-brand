@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { haptic } from '../telegram';
 import { onImgError } from './ProductCard';
 import Icon from './Icon';
+import { thumb } from '../framing';
 
 const DURATION = 5000; // har bir story necha ms turadi
 
@@ -91,7 +92,7 @@ export default function StoryViewer({ stories, startIndex = 0, lang, t, onClose,
         <Icon name="close" />
       </button>
 
-      <img className="sv-img" key={index} src={story.imageUrl} alt={title} onError={onImgError} />
+      <img className="sv-img" key={index} src={thumb(story.imageUrl, 1080)} alt={title} onError={onImgError} />
 
       <div
         className="sv-tap left"
